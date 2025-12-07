@@ -1,0 +1,81 @@
+@model IEnumerable<BlitzDeutsch.Web.ViewModels.PlayQuestionAdminViewModel>
+@{
+    ViewData["Title"] = "Active Play Questions";
+}
+
+<div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+    <h1 class="h4 fw-bold mb-0">Active Play Questions</h1>
+    <div>
+        <a asp-action="Index" class="btn btn-sm btn-outline-secondary me-2">Back to Play</a>
+        <form asp-action="DeleteMyQuestions" method="post" class="d-inline">
+            @Html.AntiForgeryToken()
+            <button type="submit"
+                    class="btn btn-sm btn-danger"
+                    onclick="return confirm('Delete all active play questions for your account?');">
+                Delete All My Play Questions
+            </button>
+        </form>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No active play questions found for your account.
+    </div>
+}
+else
+{
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Session</th>
+                            <th>#</th>
+                            <th>Type</th>
+                            <th>German</th>
+                            <th>Pronunciation</th>
+                            <th>English</th>
+                            <th class="text-center">Answered</th>
+                            <th class="text-center">Correct?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var q in Model)
+                        {
+                            <tr>
+                                <td>@q.PlaySessionId</td>
+                                <td>@q.QuestionNumber</td>
+                                <td>@q.QuestionType</td>
+                                <td>@q.German</td>
+                                <td>@q.Pronunciation</td>
+                                <td>@q.English</td>
+                                <td class="text-center">
+                                    @(q.IsAnswered ? "Yes" : "No")
+                                </td>
+                                <td class="text-center">
+                                    @if (!q.IsAnswered || q.IsCorrect is null)
+                                    {
+                                        @("-")
+                                    }
+                                    else if (q.IsCorrect == true)
+                                    {
+                                        <span class="text-success fw-bold">✅</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-danger fw-bold">❌</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+

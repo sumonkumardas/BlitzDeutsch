@@ -1,0 +1,41 @@
+## Ignore build and user-specific files for .NET / Visual Studio / VS Code
+
+# Build outputs
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# Logs
+*.log
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+
+# SQLite database files
+*.db-shm
+*.db-wal
+
+# Publish outputs
+publish/
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+

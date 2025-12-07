@@ -1,0 +1,56 @@
+@model IEnumerable<BlitzDeutsch.Web.ViewModels.WordInsightViewModel>
+@{
+    ViewData["Title"] = "Word Insights";
+}
+
+<div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+    <h1 class="h4 fw-bold mb-0">Word Insights</h1>
+    <a asp-action="Index" class="btn btn-sm btn-outline-primary">Back to Play</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        No insights recorded yet. Play some sessions to build error statistics.
+    </div>
+}
+else
+{
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>German</th>
+                            <th>English</th>
+                            <th class="text-center">Ger → Eng (W/R)</th>
+                            <th class="text-center">Eng → Ger (W/R)</th>
+                            <th class="text-center">Pron → Ger (W/R)</th>
+                            <th class="text-center">Pron → Eng (W/R)</th>
+                            <th class="text-center">Total (Right/Wrong)</th>
+                            <th class="text-center">Success %</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var w in Model)
+                        {
+                            <tr>
+                                <td>@w.German</td>
+                                <td>@w.English</td>
+                                <td class="text-center">@w.WrongGermanToEnglishCount / @w.RightGermanToEnglishCount</td>
+                                <td class="text-center">@w.WrongEnglishToGermanCount / @w.RightEnglishToGermanCount</td>
+                                <td class="text-center">@w.WrongPronunciationToGermanCount / @w.RightPronunciationToGermanCount</td>
+                                <td class="text-center">@w.WrongPronunciationToEnglishCount / @w.RightPronunciationToEnglishCount</td>
+                                <td class="text-center">@w.TotalRight / @w.TotalWrong</td>
+                                <td class="text-center">@w.SuccessPercent.ToString("F0")%</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+

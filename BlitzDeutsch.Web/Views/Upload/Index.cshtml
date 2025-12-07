@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "Upload DOCX";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h1 class="h4 mb-3 fw-bold">Upload Vocabulary DOCX</h1>
+                <p class="text-muted small">
+                    Upload a <strong>.docx</strong> file containing tables with the first three columns:
+                    <em>German</em>, <em>Pronunciation</em>, <em>English</em>. If you don't select a file,
+                    the default test file from the <code>/upload</code> folder will be used.
+                </p>
+
+                <form asp-action="Index" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Select DOCX file</label>
+                        <input type="file" class="form-control" id="file" name="file" accept=".docx" />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Process File
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
