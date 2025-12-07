@@ -28,8 +28,12 @@ packages/
 .nuget/
 
 # SQLite database files
+*.db
 *.db-shm
 *.db-wal
+
+# Local uploads / test documents
+upload/
 
 # Publish outputs
 publish/
